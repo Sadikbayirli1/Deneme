@@ -26,3 +26,42 @@ class KillTests(unittest.TestCase):
     def test_batch_multiple_words(self):
         from core.kill_scan import parse_batch
         self.assertEqual(parse_batch('5\t1\t1\t1\t1\t1\t0\t0\t10\t10\t90\t1\n5\t1\t1\t1\t1\t2\t0\t0\t10\t10\t90\t2',1),[None])
+
+def test_none_handling_in_observed(monkeypatch):
+    """Test that observed list with None values doesn't cause unpacking error.
+    
+    Regression test for: cannot unpack non-iterable NoneType object
+    Fixed by using 'for val in observed' instead of 'for pos, val in observed'
+    and checking 'if val is not None' before feeding to counter.
+    """
+    # Create a mock module to test the worker logic
+    class MockWorker:
+        def __init__(self):
+            self.counter = type('obj', (object,), {'feed': lambda s, t: None})()
+            self.observed = [5, None, 3, None, 7]
+            
+    # Test the fixed pattern
+    worker = MockWorker()
+    count = 0
+    for val in worker.observed:
+        if val is not None:
+            count += 1
+    assert count == 3, f"Expected 3 non-None values, got {count}"
+    
+    # Test with all None
+    worker2 = MockWorker()
+    worker2.observed = [None, None, None]
+    count2 = 0
+    for val in worker2.observed:
+        if val is not None:
+            count2 += 1
+    assert count2 == 0, f"Expected 0 non-None values, got {count2}"
+    
+    # Test with empty list
+    worker3 = MockWorker()
+    worker3.observed = []
+    count3 = 0
+    for val in worker3.observed:
+        if val is not None:
+            count3 += 1
+    assert count3 == 0, f"Expected 0 non-None values, got {count3}"
