@@ -1,0 +1,3 @@
+# V5.42 — Sarı imleçle ±1 saniye kesim (yeni V5.40 dalı)
+
+Ana OTO düğmesi yeniden sıralı işaretleme → bölme → çıkarma → birleştirme akışını başlatır. Sarı noktaların 1 saniye öncesi ve sonrası korunur, diğer aralıklar bütün bölmeler tamamlandıktan sonra çıkarılır. Örtüşen pencereler birleştirilir; kaynak sınırlarında daralabilir. Sıfır işaret varsa mevcut kurgu korunur. Kaynak dosya değiştirilmez, iptal halinde taslak uygulanmaz; geri alma tek işlemdir. Menüde yalnızca işaretleme ve ayrı tam OTO seçenekleri korunur. OCR, kesim çekirdeği ve diğer özellikler değiştirilmedi. İşaretlenmeyen gerçek kill'ler çıkabilir, ölüm filtresi bu ayrı modda uygulanmaz. Windows GUI ve gerçek PUBG kaydı test edilmedi.

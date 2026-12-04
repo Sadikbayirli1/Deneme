@@ -1,0 +1,1 @@
+Bu üç WAV, S.b Editör için matematiksel olarak sentezlenmiş özgün örneklerdir; üçüncü taraf oyun sesleri değildir. Motor bunları aynı algoritmayla üretir. Kendi sesini kullanmak için %USERPROFILE%\SBEditor\sfx\kill.wav, impact.wav veya whoosh.wav olarak 16 kHz mono 16 bit PCM WAV koy (en çok 2 sn). Başka formatlarda varsayılan sentez kullanılır.

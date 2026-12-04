@@ -1,0 +1,3 @@
+# Yalnız Windows EXE derleme aşamasında gerekir; uygulamanın çalışma bağımlılığı değildir.
+pyinstaller>=6.15,<7
+

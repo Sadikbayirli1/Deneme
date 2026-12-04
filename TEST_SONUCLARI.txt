@@ -1,0 +1,7 @@
+V5.42 — yeni V5.40 dalı, V5.41 kontrol sürümü üzerine.
+python -m compileall -q . : başarılı (0)
+python -m pytest -q : 216 passed in 25.46s
+3 yeni test: ayrı yalnız işaretleme rotası, tüm işaretlerden sonra kesim, sıfır işarette kesim yok.
+1 mevcut testin ana OTO beklentisi kullanıcı isteğiyle değiştirildi (kesim açık).
+marker_cut, marker_stage, marker_controller, kill_scan, death_filter, flow_policy birebir korundu.
+Windows GUI ve gerçek PUBG kaydı doğrulanmadı.

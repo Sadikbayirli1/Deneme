@@ -1,0 +1,7 @@
+# V5.40 — Tek imleç ile kill işaretleme ve ±1 saniye montaj
+
+Ana OTO düğmesi: sayaç alanını seç, doğrulanmış +1 değişimleri sarı noktalarla göster, her noktanın 1 saniye öncesi ve sonrasını sırayla böl, bütün bölmeler bittikten sonra koruma pencereleri dışında kalan aralıkları çıkar. Aynı imleç tüm adımları kaynak zamanında gösterir. Sonunda kalan klipler normal zaman çizelgesinde boşluksuz sıralanır. Kullanıcının ifadesindeki terslik önceki kill montajı amacı doğrultusunda yorumlandı: sarı noktası olan pencereler tutulur, dışındakiler çıkarılır.
+
+Örtüşen veya birbirine değen pencereler tek bir sürekli aralık olur; aynı görüntü iki kez oynatılmaz. Video başlangıcı/sonu ve birleştirilmiş kaynak dosyalarının sınırlarında pencereler daralabilir. Sıfır doğrulanmış işaret halinde mevcut montaj değişmez. İptal veya kaynak/kurgu değişikliğinde iş bitmeden taslak uygulanmaz. Tamamlanınca tek EditModel işlemiyle uygulanır; Geri Al önceki klipleri getirir. Mevcut dışa aktarma ayarları değiştirilmez. Bu ayrı mod tüm mevcut kaynak zamanını esas alır ve aktif kurgu kliplerini yeniden oluşturur. Eski tam OTO motoru ayrı menüde kalır; 'Yalnızca kill işaretleme' eski V5.39 davranışını sağlar.
+
+Rapor ve sağ inceleme paneli çıkarılan aralıkları nedenleriyle gösterir. OCR'nin kaçırdığı bir kill bu aralıklarda olabilir; kullanıcı izleyip geri ekleyebilir. Bu mod ölüm şablonu, anlamsal olay seçimi veya yeni renk/efekt görevlerini çalıştırmaz. OCR, ölüm filtresi ve tam OTO seçim/akış motoru değiştirilmedi. Windows PySide6 arayüzü ve gerçek PUBG kaydı test edilmedi.
